@@ -16,10 +16,12 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile     = file("../release.jks")
-            storePassword = "ghostguard123"
-            keyAlias      = "ghostguard"
-            keyPassword   = "ghostguard123"
+            // CI (GitHub Actions): read from secrets env vars.
+            // Local: fall back to the checked-in keystore.
+            storeFile     = file(System.getenv("RELEASE_STORE_FILE") ?: "../release.jks")
+            storePassword = System.getenv("RELEASE_STORE_PASSWORD") ?: "ghostguard123"
+            keyAlias      = System.getenv("RELEASE_KEY_ALIAS") ?: "ghostguard"
+            keyPassword   = System.getenv("RELEASE_KEY_PASSWORD") ?: "ghostguard123"
             enableV1Signing = true
             enableV2Signing = true
         }
@@ -102,4 +104,5 @@ dependencies {
     // Real org.json implementation for unit tests (Android stub throws "not mocked")
     testImplementation("org.json:json:20231013")
 }
+
 
