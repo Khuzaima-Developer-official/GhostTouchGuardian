@@ -3,10 +3,17 @@ package com.ghosttouch.guardian
 import android.view.MotionEvent
 import org.junit.Test
 import org.junit.Assert.*
+import org.junit.Before
 import org.mockito.Mockito.*
 import org.mockito.kotlin.whenever
 
 class QuickDecideTest {
+
+    @Before
+    fun setUp() {
+        StylusMonitor.reset()
+        St.reset()
+    }
     
     @Test
     fun `qDecide allows stylus tool type`() {
@@ -57,11 +64,14 @@ class QuickDecideTest {
         whenever(event.y).thenReturn(100f)
         
         val sen = mock(Sen::class.java)
-        whenever(sen.peakNow(1000L)).thenReturn(0.020f) // Above K.AT (0.016)
+        // Stub analyzeImpact to return high-confidence impact — this is what qDecide checks
+        whenever(sen.analyzeImpact(1000L, 1000L)).thenReturn(
+            ImpactAnalysis(peak = 0.020f, hasSteadyBaseline = true, hasSharpSpike = true, confidence = 0.95f)
+        )
         
         val verdict = qDecide(event, sen, emptyList(), false)
         
         assertFalse(verdict.ghost)
-        assertTrue(verdict.why.startsWith("Accel:"))
+        assertTrue("Expected Impact: reason but got: ${verdict.why}", verdict.why.startsWith("Impact:"))
     }
 }

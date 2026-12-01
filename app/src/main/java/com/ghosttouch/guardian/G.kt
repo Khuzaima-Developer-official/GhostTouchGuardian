@@ -48,6 +48,7 @@ object St {
 
 // Accumulates samples for one gesture
 class CtxBuilder {
+    var pointerId: Int = -1
     private var t0  = 0L
     private var p0  = 0f
     private var pMx = 0f
@@ -100,6 +101,60 @@ class CtxBuilder {
             ori  = e.getAxisValue(MotionEvent.AXIS_ORIENTATION),
             tsDn = t0, tsUp = e.eventTime,
             tsSty= if (St.lSty > 0L) e.eventTime - St.lSty else -1L
+        )
+    }
+
+    // --- Per-pointer methods (pointer-index-aware, for multi-touch) -----------
+
+    fun downForPointer(e: MotionEvent, idx: Int) {
+        t0 = e.eventTime
+        p0 = e.getPressure(idx)
+        pMx = e.getPressure(idx)
+        pts.clear()
+        pts.add(e.getX(idx) to e.getY(idx))
+    }
+
+    fun moveForPointer(e: MotionEvent, idx: Int) {
+        for (h in 0 until e.historySize)
+            pts.add(e.getHistoricalX(idx, h) to e.getHistoricalY(idx, h))
+        pts.add(e.getX(idx) to e.getY(idx))
+        St.pushOri(e.getAxisValue(MotionEvent.AXIS_ORIENTATION, idx))
+        val pr = e.getPressure(idx); if (pr > pMx) pMx = pr
+        if (pts.size > 200) {
+            val extra = pts.size - 200; repeat(extra) { pts.removeAt(0) }
+        }
+    }
+
+    fun upForPointer(e: MotionEvent, idx: Int, sen: Sen): Ctx {
+        val pr = e.getPressure(idx); if (pr > pMx) pMx = pr
+        for (h in 0 until e.historySize)
+            pts.add(e.getHistoricalX(idx, h) to e.getHistoricalY(idx, h))
+        pts.add(e.getX(idx) to e.getY(idx))
+
+        val hpv = if (e.historySize >= 3) {
+            val ps = FloatArray(e.historySize + 1) { i ->
+                if (i < e.historySize) e.getHistoricalPressure(idx, i) else e.getPressure(idx)
+            }
+            val mu = ps.sum() / ps.size
+            ps.fold(0f) { a, v -> val d = v - mu; a + d * d } / ps.size
+        } else 0f
+
+        val tmj = e.getTouchMajor(idx).coerceAtLeast(1f)
+        val tmn = e.getTouchMinor(idx).coerceAtLeast(1f)
+
+        return Ctx(
+            dw   = (e.eventTime - t0).toInt().coerceIn(1, 10_000),
+            pts  = pts.toList(),
+            ecc  = (tmj / tmn).coerceIn(1f, 10f),
+            acc  = sen.peak(t0, e.eventTime),
+            iv   = if (St.lt > 0L) e.eventTime - St.lt else Long.MAX_VALUE,
+            px   = e.getX(idx),  py = e.getY(idx),
+            prs  = e.getPressure(idx),  p0 = p0,  pMx = pMx,
+            hpv  = hpv,
+            sz   = e.getSize(idx),
+            ori  = e.getAxisValue(MotionEvent.AXIS_ORIENTATION, idx),
+            tsDn = t0, tsUp = e.eventTime,
+            tsSty = if (St.lSty > 0L) e.eventTime - St.lSty else -1L
         )
     }
 }
@@ -212,3 +267,45 @@ fun decide(c: Ctx, zones: List<Z>): Vrd {
 }
 
 
+
+/**
+ * Manages per-pointer CtxBuilder instances for multi-touch tracking.
+ * Keyed by pointerId (from MotionEvent.getPointerId()).
+ */
+class PerPointerTracker {
+    private val builders = mutableMapOf<Int, CtxBuilder>()
+
+    /** Called on ACTION_DOWN or ACTION_POINTER_DOWN for the given pointer index. */
+    fun onDown(event: MotionEvent, pointerIndex: Int) {
+        val pointerId = event.getPointerId(pointerIndex)
+        val builder = CtxBuilder().also { it.pointerId = pointerId }
+        builder.downForPointer(event, pointerIndex)
+        builders[pointerId] = builder
+    }
+
+    /** Called on ACTION_MOVE — updates all active pointers. */
+    fun onMove(event: MotionEvent) {
+        for (i in 0 until event.pointerCount) {
+            val pid = event.getPointerId(i)
+            builders[pid]?.moveForPointer(event, i)
+        }
+    }
+
+    /** Called on ACTION_UP or ACTION_POINTER_UP. Returns the finished Ctx and removes the builder. */
+    fun onUp(event: MotionEvent, pointerIndex: Int, sen: Sen): Ctx? {
+        val pointerId = event.getPointerId(pointerIndex)
+        val builder = builders.remove(pointerId) ?: return null
+        return builder.upForPointer(event, pointerIndex, sen)
+    }
+
+    /** Called on ACTION_CANCEL — clears all active builders. */
+    fun onCancel() {
+        builders.clear()
+    }
+
+    /** Returns true if there are no active tracked pointers. */
+    fun isEmpty(): Boolean = builders.isEmpty()
+
+    /** Returns current active pointer count. */
+    fun activeCount(): Int = builders.size
+}

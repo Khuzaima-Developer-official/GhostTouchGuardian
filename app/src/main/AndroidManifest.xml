@@ -15,6 +15,10 @@
     <!-- Draw touch-interception overlay over other apps (core function) -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
+    <!-- Required to bind the AccessibilityService (declared here for documentation;
+         the OS enforces this on the client side when binding the service) -->
+    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />
+
     <!-- Request battery exemption only when user taps the button (not auto) -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
@@ -74,6 +78,20 @@
             android:name=".ThresholdTunerActivity"
             android:screenOrientation="portrait"
             android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <!-- v5: AccessibilityService-based touch interception engine -->
+        <service
+            android:name=".A"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
     </application>
 
 </manifest>

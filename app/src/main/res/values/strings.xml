@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Ghost Touch Guardian</string>
     <string name="channel_name">Ghost Touch Guardian</string>
+    <string name="accessibility_service_description">Ghost Touch Guardian filters unwanted ghost touches system-wide</string>
 </resources>

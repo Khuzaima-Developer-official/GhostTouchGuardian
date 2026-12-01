@@ -59,12 +59,14 @@ object K {
     const val GT  = 3      // Ghost signals ≥ this (with 0 human) → BLOCK
 
     // --- Service Actions (Intent action strings) ---
-    const val A_START  = "gtg.START"   // Start service
-    const val A_STOP   = "gtg.STOP"    // Stop service
-    const val A_TOGGLE = "gtg.TOGGLE"  // Toggle guardian on/off
-    const val A_PEN    = "gtg.PEN"     // Toggle S-Pen exclusive mode
-    const val A_STATS  = "gtg.STATS"   // Toggle stats overlay
-    const val A_WRONG  = "gtg.WRONG"   // Report false detection (adaptive learning trigger)
+    const val A_START    = "gtg.START"    // Start service
+    const val A_STOP     = "gtg.STOP"     // Stop service
+    const val A_TOGGLE   = "gtg.TOGGLE"   // Toggle guardian on/off
+    const val A_PEN      = "gtg.PEN"      // Toggle S-Pen exclusive mode
+    const val A_STATS    = "gtg.STATS"    // Toggle stats overlay
+    const val A_WRONG    = "gtg.WRONG"    // Report false detection (adaptive learning trigger)
+    const val A_MODE     = "gtg.MODE"     // Reload ProtectionMode from preferences
+    const val A_GHOST_ID = "gtg.GHOST_ID" // Toggle Ghost Identify Mode (Tasks 24.1–24.3)
 
     // --- SharedPreferences Keys ---
     const val PK_EN  = "en"   // Guardian enabled (boolean)
@@ -73,8 +75,17 @@ object K {
     const val PK_ZNS = "zns"  // Safe zones JSON (string)
     const val PK_STS = "sts"  // Stats overlay visible (boolean)
     const val PK_MIG = "mig"  // Migration done flag (boolean)
-    const val PK_AJG = "ajG"  // Adaptive jitter ghost threshold (float)
-    const val PK_AJH = "ajH"  // Adaptive jitter human threshold (float)
+    const val PK_AJG  = "ajG"   // Adaptive jitter ghost threshold (float)
+    const val PK_AJH  = "ajH"   // Adaptive jitter human threshold (float)
+    const val PK_APVG = "aPVG"  // Adaptive pressure variance ghost max (float)
+    const val PK_APVH = "aPVH"  // Adaptive pressure variance human min (float)
+    const val PK_AEG  = "aEG"   // Adaptive eccentricity ghost min (float)
+
+    const val PK_MODE     = "mode"       // ProtectionMode preference key (string)
+    const val PK_GHOST_ID = "ghost_identify" // Ghost Identify Mode toggle (boolean) — Tasks 24.1–24.3
+    const val PK_SPAM_ENABLED   = "spam_enabled"    // Spam Override enable (default true) — Task 30.2
+    const val PK_PHASE2_ENABLED = "phase2_enabled"  // Phase 2 Validation enable (default true) — Task 30.2
+    const val PK_TUTORIAL       = "tutorial_shown"  // First-run tutorial shown flag (default false) — Task 30.3
 
     // --- Notification IDs ---
     const val CH_ID = "gtg_ch"  // Notification channel ID

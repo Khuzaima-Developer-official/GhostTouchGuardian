@@ -17,12 +17,118 @@
             android:textColor="#F1F5F9"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="4dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Spatial Jitter"
+            android:text="Move sliders to tune detection sensitivity. Tap 'Reset to Defaults' to restore originals."
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ═══════════════════════════════════════════════
+             TUNABLE THRESHOLD SLIDERS
+             ═══════════════════════════════════════════════ -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Adaptive Thresholds"
+            android:textColor="#00E676"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- aJG: Jitter Ghost Max (1.0–4.0 px) -->
+        <TextView
+            android:id="@+id/tvAJGLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="aJG (Jitter Ghost Max): 2.80px  [baseline: 2.80px]"
+            android:textColor="#F1F5F9"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <SeekBar
+            android:id="@+id/sbAJG"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="50"
+            android:progressTint="#00E676"
+            android:thumbTint="#00E676"
+            android:layout_marginBottom="16dp" />
+
+        <!-- aJH: Jitter Human Min (2.0–5.0 px) -->
+        <TextView
+            android:id="@+id/tvAJHLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="aJH (Jitter Human Min): 3.50px  [baseline: 3.50px]"
+            android:textColor="#F1F5F9"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <SeekBar
+            android:id="@+id/sbAJH"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="50"
+            android:progressTint="#3D7EFE"
+            android:thumbTint="#3D7EFE"
+            android:layout_marginBottom="16dp" />
+
+        <!-- aEG: Eccentricity Ghost Min (1.5–3.5) -->
+        <TextView
+            android:id="@+id/tvAEGLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="aEG (Eccentricity Ghost Min): 2.40  [baseline: 2.40]"
+            android:textColor="#F1F5F9"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <SeekBar
+            android:id="@+id/sbAEG"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="50"
+            android:progressTint="#FF9800"
+            android:thumbTint="#FF9800"
+            android:layout_marginBottom="16dp" />
+
+        <!-- aPVG: Pressure Variance Ghost Max (0.00002–0.0002, mapped 0–100) -->
+        <TextView
+            android:id="@+id/tvAPVGLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="aPVG (Pressure Var Ghost Max): 0.000080  [baseline: 0.000080]"
+            android:textColor="#F1F5F9"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <SeekBar
+            android:id="@+id/sbAPVG"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="33"
+            android:progressTint="#FF4B4B"
+            android:thumbTint="#FF4B4B"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ═══════════════════════════════════════════════
+             READ-ONLY REFERENCE VALUES
+             ═══════════════════════════════════════════════ -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Reference Values (read-only)"
             android:textColor="#00E676"
             android:textSize="18sp"
             android:textStyle="bold"
@@ -33,8 +139,8 @@
             android:id="@+id/tvJG"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="JG (Ghost Max): 2.00px"
-            android:textColor="#F1F5F9"
+            android:text="JG (Ghost Max): 2.80px (default: 2.80px)"
+            android:textColor="#8E9BAE"
             android:textSize="14sp"
             android:layout_marginBottom="4dp" />
 
@@ -42,8 +148,8 @@
             android:id="@+id/tvJH"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="JH (Human Min): 15.00px"
-            android:textColor="#F1F5F9"
+            android:text="JH (Human Min): 3.50px (default: 3.50px)"
+            android:textColor="#8E9BAE"
             android:textSize="14sp"
             android:layout_marginBottom="4dp" />
 
@@ -51,26 +157,26 @@
             android:id="@+id/tvAdaptiveJG"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Adaptive JG: 2.00px"
+            android:text="Adaptive JG: 2.80px"
             android:textColor="#8E9BAE"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:layout_marginBottom="4dp" />
 
         <TextView
             android:id="@+id/tvAdaptiveJH"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Adaptive JH: 15.00px"
+            android:text="Adaptive JH: 3.50px"
             android:textColor="#8E9BAE"
-            android:textSize="14sp"
-            android:layout_marginBottom="16dp" />
+            android:textSize="13sp"
+            android:layout_marginBottom="8dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="S Pen Echo Window"
             android:textColor="#00E676"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp" />
@@ -80,8 +186,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="E0 (Echo Start): 50ms"
-            android:textColor="#F1F5F9"
-            android:textSize="14sp"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
             android:layout_marginBottom="4dp" />
 
         <TextView
@@ -89,16 +195,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="E1 (Echo End): 500ms"
-            android:textColor="#F1F5F9"
-            android:textSize="14sp"
-            android:layout_marginBottom="16dp" />
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
+            android:layout_marginBottom="8dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Accelerometer"
             android:textColor="#00E676"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp" />
@@ -107,17 +213,17 @@
             android:id="@+id/tvAT"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="AT (Accel Threshold): 0.100 m/s²"
-            android:textColor="#F1F5F9"
-            android:textSize="14sp"
-            android:layout_marginBottom="16dp" />
+            android:text="AT (Accel Threshold): 0.016 m/s²"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
+            android:layout_marginBottom="8dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Geometry &amp; Pressure"
             android:textColor="#00E676"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp" />
@@ -126,35 +232,35 @@
             android:id="@+id/tvEG"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="EG (Eccentricity Ghost): 1.80"
-            android:textColor="#F1F5F9"
-            android:textSize="14sp"
+            android:text="EG (Eccentricity Ghost): 2.40"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
             android:layout_marginBottom="4dp" />
 
         <TextView
             android:id="@+id/tvSH"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="SH (Size Human): 0.009"
-            android:textColor="#F1F5F9"
-            android:textSize="14sp"
+            android:text="SH (Size Human): 0.030"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
             android:layout_marginBottom="4dp" />
 
         <TextView
             android:id="@+id/tvPH"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="PH (Pressure Human): 0.100"
-            android:textColor="#F1F5F9"
-            android:textSize="14sp"
-            android:layout_marginBottom="16dp" />
+            android:text="PH (Pressure Human): 0.070"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
+            android:layout_marginBottom="8dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Burst Detection"
             android:textColor="#00E676"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp" />
@@ -163,19 +269,85 @@
             android:id="@+id/tvBI"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="BI (Burst Interval): 20ms"
-            android:textColor="#F1F5F9"
-            android:textSize="14sp"
+            android:text="BI (Burst Interval): 50ms"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
             android:layout_marginBottom="4dp" />
 
         <TextView
             android:id="@+id/tvBD"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="BD (Burst Distance): 15.0px"
+            android:text="BD (Burst Distance): 55.0px"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ═══════════════════════════════════════════════
+             EXPERIMENTAL FEATURES (Task 30.2)
+             ═══════════════════════════════════════════════ -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Experimental Features"
+            android:textColor="#00E676"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="These toggles take effect immediately. Disable only for debugging."
+            android:textColor="#8E9BAE"
+            android:textSize="12sp"
+            android:layout_marginBottom="12dp" />
+
+        <CheckBox
+            android:id="@+id/cbSpamEnabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enable Spam Override"
             android:textColor="#F1F5F9"
-            android:textSize="14sp"
+            android:textSize="15sp"
+            android:buttonTint="#00E676"
+            android:checked="true"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Blocks rapid repeated touches at the same location (burst/echo defence)."
+            android:textColor="#8E9BAE"
+            android:textSize="12sp"
+            android:paddingStart="40dp"
+            android:layout_marginBottom="12dp" />
+
+        <CheckBox
+            android:id="@+id/cbPhase2Enabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enable Phase 2 Validation"
+            android:textColor="#F1F5F9"
+            android:textSize="15sp"
+            android:buttonTint="#3D7EFE"
+            android:checked="true"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Runs secondary pressure/geometry evaluation before allowing borderline touches."
+            android:textColor="#8E9BAE"
+            android:textSize="12sp"
+            android:paddingStart="40dp"
             android:layout_marginBottom="24dp" />
+
+        <!-- ═══════════════════════════════════════════════
+             BUTTONS
+             ═══════════════════════════════════════════════ -->
 
         <LinearLayout
             android:layout_width="match_parent"

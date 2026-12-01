@@ -62,6 +62,16 @@
             android:background="#1A8E9BAE"
             android:textColor="#F1F5F9" />
 
+        <Button
+            android:id="@+id/btnGhostIdentify"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Ghost Identify Mode: OFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            android:background="#1AFF9800"
+            android:textColor="#F1F5F9" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -121,6 +131,103 @@
             android:layout_marginBottom="12dp"
             android:background="#1A00BCD4"
             android:textColor="#F1F5F9" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Protection Mode"
+            android:textColor="#F1F5F9"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp" />
+
+        <RadioGroup
+            android:id="@+id/rgMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbBalanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Balanced"
+                android:textColor="#F1F5F9"
+                android:textSize="16sp"
+                android:paddingStart="8dp"
+                android:buttonTint="#00E676" />
+
+            <TextView
+                android:id="@+id/tvModeBalanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Recommended for general use. Balances protection and usability."
+                android:textColor="#8E9BAE"
+                android:textSize="12sp"
+                android:paddingStart="40dp"
+                android:layout_marginBottom="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbStrict"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Strict"
+                android:textColor="#F1F5F9"
+                android:textSize="16sp"
+                android:paddingStart="8dp"
+                android:buttonTint="#FF4B4B" />
+
+            <TextView
+                android:id="@+id/tvModeStrict"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Maximum ghost protection. Use when experiencing severe ghost touches."
+                android:textColor="#8E9BAE"
+                android:textSize="12sp"
+                android:paddingStart="40dp"
+                android:layout_marginBottom="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbLenient"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Lenient"
+                android:textColor="#F1F5F9"
+                android:textSize="16sp"
+                android:paddingStart="8dp"
+                android:buttonTint="#3D7EFE" />
+
+            <TextView
+                android:id="@+id/tvModeLenient"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Prioritizes usability. Use if finger touches are being blocked."
+                android:textColor="#8E9BAE"
+                android:textSize="12sp"
+                android:paddingStart="40dp"
+                android:layout_marginBottom="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbTraining"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Training"
+                android:textColor="#F1F5F9"
+                android:textSize="16sp"
+                android:paddingStart="8dp"
+                android:buttonTint="#FF9800" />
+
+            <TextView
+                android:id="@+id/tvModeTraining"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Logs all touches for threshold analysis. Performance impact."
+                android:textColor="#8E9BAE"
+                android:textSize="12sp"
+                android:paddingStart="40dp"
+                android:layout_marginBottom="8dp" />
+        </RadioGroup>
 
     </LinearLayout>
 </ScrollView>

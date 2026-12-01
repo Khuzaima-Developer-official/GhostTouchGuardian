@@ -2,8 +2,15 @@ package com.ghosttouch.guardian
 
 import org.junit.Test
 import org.junit.Assert.*
+import org.junit.Before
 
 class FullDecideTest {
+
+    @Before
+    fun setUp() {
+        StylusMonitor.reset()
+        St.reset()
+    }
     
     private fun mockCtx(
         dw: Int = 100,
@@ -64,12 +71,17 @@ class FullDecideTest {
     
     @Test
     fun `decide blocks echo touch`() {
-        val ctx = mockCtx(tsSty = 200L, dw = 80, acc = 0.010f)
+        // Prime StylusMonitor so getEchoWindow() returns a valid range.
+        // tsUp = 100L, so record stylus at time 0 → timeSinceStylus = 100ms (< 2000ms → active).
+        StylusMonitor.recordStylusTouch(0L)
+        // Ghost-like contact: small size (< K.SH=0.030), low pressure (< K.PH=0.07)
+        // so flesh check fails; tsSty=200L in echo window (K.E0=50..K.E1=500), acc < K.AT, dw < 150.
+        val ctx = mockCtx(tsSty = 200L, dw = 80, acc = 0.010f, sz = 0.010f, prs = 0.03f)
         
         val verdict = decide(ctx, emptyList())
         
-        assertTrue(verdict.ghost)
-        assertTrue(verdict.why.startsWith("Echo:"))
+        assertTrue("Expected ghost=true but got why=${verdict.why}", verdict.ghost)
+        assertTrue("Expected Echo: prefix but got: ${verdict.why}", verdict.why.startsWith("Echo:"))
     }
     
     @Test

@@ -14,14 +14,9 @@ object StylusMonitor {
     
     fun isEchoRiskActive(currentTime: Long): Boolean {
         if (stylusUsageCount == 0) return false
-        
         val timeSinceStylus = currentTime - lastStylusTime
-        return when {
-            timeSinceStylus < 2000L -> true
-            timeSinceStylus < 10000L -> true
-            stylusUsageCount > 10 && timeSinceStylus < 30000L -> true
-            else -> false
-        }
+        // Echo risk window: up to 2 seconds after stylus lift (actual echo check is tighter: 50–700ms)
+        return timeSinceStylus < 2000L
     }
     
     fun getEchoWindow(currentTime: Long): LongRange? {

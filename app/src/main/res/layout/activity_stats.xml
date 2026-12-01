@@ -8,6 +8,8 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp">
+
+        <!-- ── Title ── -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -16,6 +18,17 @@
             android:textSize="22sp"
             android:textStyle="bold"
             android:layout_marginBottom="16dp" />
+
+        <!-- ── 29.1 Cumulative metrics ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cumulative Metrics"
+            android:textColor="#F1F5F9"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
         <TextView
             android:id="@+id/tvTotalBlocks"
             android:layout_width="match_parent"
@@ -23,7 +36,7 @@
             android:text="Total Blocks: 0"
             android:textColor="#00E676"
             android:textSize="16sp"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="4dp" />
         <TextView
             android:id="@+id/tvTotalAllows"
             android:layout_width="match_parent"
@@ -31,7 +44,7 @@
             android:text="Total Allows: 0"
             android:textColor="#8E9BAE"
             android:textSize="16sp"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="4dp" />
         <TextView
             android:id="@+id/tvFalsePositives"
             android:layout_width="match_parent"
@@ -39,7 +52,7 @@
             android:text="False Positives: 0"
             android:textColor="#FF4B4B"
             android:textSize="14sp"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="4dp" />
         <TextView
             android:id="@+id/tvFalseNegatives"
             android:layout_width="match_parent"
@@ -47,16 +60,92 @@
             android:text="False Negatives: 0"
             android:textColor="#FF4B4B"
             android:textSize="14sp"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="4dp" />
+        <!-- Combined rates line (task 29.1) -->
+        <TextView
+            android:id="@+id/tvRates"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Leak: 0.00% | FP: 0.00%"
+            android:textColor="#FFD600"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
         <TextView
             android:id="@+id/tvAccuracy"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Accuracy: 100.0%"
+            android:text="Overall Accuracy: 100.0%"
             android:textColor="#00E676"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="20dp" />
+
+        <!-- ── 29.2 Per-mode breakdown ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Per-Mode Breakdown"
+            android:textColor="#F1F5F9"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+        <TextView
+            android:id="@+id/tvModeStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="—"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ── 29.3 Hourly leak chart (last 24 h) ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Hourly Leak Rate (last 24 h)"
+            android:textColor="#F1F5F9"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+        <TextView
+            android:id="@+id/tvHourlyChart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="—"
+            android:textColor="#8E9BAE"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ── 29.4 Adaptive thresholds ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Adaptive Thresholds"
+            android:textColor="#F1F5F9"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+        <TextView
+            android:id="@+id/tvThresholds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="—"
+            android:textColor="#8E9BAE"
+            android:textSize="13sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="8dp" />
+        <Button
+            android:id="@+id/btnResetThresholds"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reset to Baseline"
+            android:background="#1AFF4B4B"
+            android:textColor="#FF4B4B"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ── Top block reasons ── -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -71,6 +160,8 @@
             android:layout_height="300dp"
             android:background="#1AFFFFFF"
             android:layout_marginBottom="24dp" />
+
+        <!-- ── Action buttons ── -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

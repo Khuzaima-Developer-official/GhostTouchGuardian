@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 android {
@@ -11,8 +10,8 @@ android {
         applicationId = "com.ghosttouch.guardian"
         minSdk        = 26
         targetSdk     = 35
-        versionCode   = 27
-        versionName   = "4.2.0"
+        versionCode   = 28
+        versionName   = "5.0.0"
     }
 
     signingConfigs {
@@ -54,6 +53,16 @@ android {
         }
     }
 
+    testOptions {
+        unitTests.all {
+            it.jvmArgs("-Dnet.bytebuddy.experimental=true")
+        }
+        unitTests {
+            isIncludeAndroidResources = false
+            isReturnDefaultValues = true
+        }
+    }
+
     buildFeatures {
         viewBinding = true
     }
@@ -90,5 +99,7 @@ dependencies {
     testImplementation("org.mockito:mockito-core:5.3.1")
     testImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
     testImplementation("org.jetbrains.kotlin:kotlin-test")
+    // Real org.json implementation for unit tests (Android stub throws "not mocked")
+    testImplementation("org.json:json:20231013")
 }
 

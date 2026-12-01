@@ -40,6 +40,42 @@ class P(ctx: Context) {
         get() = sp.getFloat(K.PK_AJH, K.JH)
         set(v) { sp.edit().putFloat(K.PK_AJH, v).apply() }
 
+    var aPVG: Float
+        get() = sp.getFloat(K.PK_APVG, 0.00008f)
+        set(v) { sp.edit().putFloat(K.PK_APVG, v).apply() }
+
+    var aPVH: Float
+        get() = sp.getFloat(K.PK_APVH, 0.0003f)
+        set(v) { sp.edit().putFloat(K.PK_APVH, v).apply() }
+
+    var aEG: Float
+        get() = sp.getFloat(K.PK_AEG, K.EG)
+        set(v) { sp.edit().putFloat(K.PK_AEG, v).apply() }
+
+    var mode: ProtectionMode
+        get() = ProtectionMode.fromString(sp.getString(K.PK_MODE, ProtectionMode.BALANCED.name) ?: ProtectionMode.BALANCED.name)
+        set(v) { sp.edit().putString(K.PK_MODE, v.name).apply() }
+
+    /** Ghost Identify Mode — shows verdict overlay at touch location for feedback. Task 24.1. */
+    var ghostIdentify: Boolean
+        get() = sp.getBoolean(K.PK_GHOST_ID, false)
+        set(v) { sp.edit().putBoolean(K.PK_GHOST_ID, v).apply() }
+
+    /** Spam Override enabled — burst/echo defence. Task 30.2. */
+    var spamEnabled: Boolean
+        get() = sp.getBoolean(K.PK_SPAM_ENABLED, true)
+        set(v) { sp.edit().putBoolean(K.PK_SPAM_ENABLED, v).apply() }
+
+    /** Phase 2 Validation enabled — secondary pressure/geometry check. Task 30.2. */
+    var phase2Enabled: Boolean
+        get() = sp.getBoolean(K.PK_PHASE2_ENABLED, true)
+        set(v) { sp.edit().putBoolean(K.PK_PHASE2_ENABLED, v).apply() }
+
+    /** First-run tutorial shown flag. Task 30.3. */
+    var tutorialShown: Boolean
+        get() = sp.getBoolean(K.PK_TUTORIAL, false)
+        set(v) { sp.edit().putBoolean(K.PK_TUTORIAL, v).apply() }
+
     private fun migrate(ctx: Context) {
         if (sp.contains(K.PK_MIG)) return
         try {

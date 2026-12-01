@@ -10,7 +10,7 @@
 .cxx
 
 #Github
-.github/
+/.github/
 
 # Kiro IDE files (AI development tools - local only)
 .kiro/
@@ -47,3 +47,9 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Kotlin build sessions
+.kotlin/
+# Keystore backups (any extension)
+*.jks.backup
+*.keystore.backup
