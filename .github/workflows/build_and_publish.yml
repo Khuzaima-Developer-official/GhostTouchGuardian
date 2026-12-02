@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-java@v4
         with:
@@ -24,13 +26,13 @@ jobs:
       - name: Decode Signing Keystore
         run: echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > release.jks
 
-      - name: Get version name
+      - name: Get version
         id: ver
         run: |
           V=$(grep 'versionName' app/build.gradle.kts | head -1 | grep -o '"[^"]*"' | tr -d '"')
-          echo "tag=v$V" >> $GITHUB_OUTPUT
           echo "name=$V" >> $GITHUB_OUTPUT
           echo "apk=GhostTouchGuardian-v$V.apk" >> $GITHUB_OUTPUT
+          echo "tag=v$V" >> $GITHUB_OUTPUT
 
       - name: Build Signed Release APK
         env:
@@ -40,10 +42,25 @@ jobs:
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: ./gradlew assembleRelease
 
-      - name: Rename APK to versioned filename
+      - name: Rename APK to versioned name
         run: cp app/build/outputs/apk/release/app-universal-release.apk "${{ steps.ver.outputs.apk }}"
 
-      - name: Create versioned release (replace if exists)
+      - name: Remove old APK from repo, add new one
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Remove any old versioned APK
+          git rm --cached GhostTouchGuardian-v*.apk 2>/dev/null || true
+          git rm GhostTouchGuardian-v*.apk 2>/dev/null || true
+          # Add new APK
+          cp "${{ steps.ver.outputs.apk }}" "${{ steps.ver.outputs.apk }}"
+          # Update gitignore to track new version only
+          sed -i "s/!GhostTouchGuardian-v.*/!${{ steps.ver.outputs.apk }}/" .gitignore
+          git add "${{ steps.ver.outputs.apk }}" .gitignore
+          git diff --staged --quiet || git commit -m "release: ${{ steps.ver.outputs.apk }}"
+          git push
+
+      - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
@@ -51,13 +68,13 @@ jobs:
           body: |
             **Version**: ${{ steps.ver.outputs.name }}
 
-            ### Download
-            Click **${{ steps.ver.outputs.apk }}** below.
+            **Direct download from repo:**
+            `https://raw.githubusercontent.com/Khuzaima-Developer-official/GhostTouchGuardian/main/${{ steps.ver.outputs.apk }}`
 
-            ### Install
-            1. Uninstall any old version first
-            2. Install this APK
-            3. If Play Protect warns: tap **More details → Install anyway**
+            **Install:**
+            1. Uninstall old version first
+            2. Install APK
+            3. Play Protect warning → **More details → Install anyway**
           files: ${{ steps.ver.outputs.apk }}
           make_latest: true
         env:
