@@ -2,7 +2,7 @@ name: Build & Release APK
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main" ]
   workflow_dispatch:
 
 permissions:
@@ -25,8 +25,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Decode Signing Keystore
-        run: |
-          echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > release.jks
+        run: echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > release.jks
 
       - name: Build Signed Release APK
         env:
@@ -36,21 +35,35 @@ jobs:
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: ./gradlew assembleRelease
 
-      - name: Stage APK with fixed filename
-        run: |
-          mkdir -p out
-          cp app/build/outputs/apk/release/app-universal-release.apk out/GhostTouchGuardian.apk
+      - name: Rename APK to fixed filename
+        run: cp app/build/outputs/apk/release/app-universal-release.apk GhostTouchGuardian.apk
 
-      - name: Create or Update Latest Release
+      - name: Get version info
+        id: version
+        run: |
+          VERSION=$(./gradlew -q printVersionName 2>/dev/null || grep "versionName" app/build.gradle.kts | head -1 | grep -o '"[^"]*"' | tr -d '"')
+          CODE=$(grep "versionCode" app/build.gradle.kts | head -1 | grep -o '[0-9]*')
+          echo "name=$VERSION" >> $GITHUB_OUTPUT
+          echo "code=$CODE" >> $GITHUB_OUTPUT
+
+      - name: Update latest release (replace APK, keep single release)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Ghost Touch Guardian (Latest)
+          name: "Ghost Touch Guardian — Latest"
           body: |
-            Latest build of Ghost Touch Guardian.
-            Filename is always the same: **GhostTouchGuardian.apk**
-            This release is replaced on every push — the download link never changes.
-          files: out/GhostTouchGuardian.apk
+            **Version**: ${{ steps.version.outputs.name }} (build ${{ steps.version.outputs.code }})
+            **Updated**: ${{ github.event.head_commit.timestamp }}
+
+            ### Download
+            Click **GhostTouchGuardian.apk** below.
+            This link never changes — it always points to the latest version.
+
+            ### Install
+            1. Uninstall any old version first
+            2. Install this APK
+            3. If Play Protect warns: tap **More details → Install anyway**
+          files: GhostTouchGuardian.apk
           draft: false
           prerelease: false
           make_latest: true
