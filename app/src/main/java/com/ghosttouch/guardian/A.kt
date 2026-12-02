@@ -92,8 +92,7 @@ class GTGAccessibilityService : AccessibilityService() {
             eventTypes = AccessibilityEvent.TYPE_TOUCH_INTERACTION_START or
                          AccessibilityEvent.TYPE_TOUCH_INTERACTION_END
             feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
-            flags = AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE or
-                    AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
+            flags = AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE
             notificationTimeout = 0
         }
         serviceInfo = info
@@ -506,3 +505,4 @@ class GTGAccessibilityService : AccessibilityService() {
 
     // --- utility -------------------------------------------------------------
 }
+

@@ -11,10 +11,6 @@
     <!-- Keep protection service alive in background -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-
-    <!-- Draw touch-interception overlay over other apps (core function) -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-
     <!-- Required to bind the AccessibilityService (declared here for documentation;
          the OS enforces this on the client side when binding the service) -->
     <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />
@@ -95,3 +91,4 @@
     </application>
 
 </manifest>
+
