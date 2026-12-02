@@ -1,3 +1,5 @@
+# APK files - never commit to repo, only upload to GitHub Releases
+*.apk
 *.iml
 .gradle
 /local.properties
