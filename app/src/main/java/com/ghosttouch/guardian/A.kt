@@ -469,7 +469,7 @@ class GTGAccessibilityService : AccessibilityService() {
             val n = buildN()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
                 startForeground(K.N_ID, n,
-                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
             else
                 startForeground(K.N_ID, n)
         } catch (e: Exception) {
@@ -505,4 +505,5 @@ class GTGAccessibilityService : AccessibilityService() {
 
     // --- utility -------------------------------------------------------------
 }
+
 

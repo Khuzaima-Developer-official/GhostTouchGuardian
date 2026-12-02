@@ -2,26 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Auto-start protection after phone reboot -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-
-    <!-- Android 13+: required to show foreground service notification -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <!-- Keep protection service alive in background -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-    <!-- Required to bind the AccessibilityService (declared here for documentation;
-         the OS enforces this on the client side when binding the service) -->
-    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />
-
-    <!-- Request battery exemption only when user taps the button (not auto) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@null"
         android:icon="@mipmap/ic_launcher"
+        android:isAccessibilityTool="true"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
@@ -43,11 +35,7 @@
             android:enabled="true"
             android:exported="false"
             android:stopWithTask="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Ghost Touch Detection and Screen Protection" />
-        </service>
+            android:foregroundServiceType="dataSync" />
 
         <receiver
             android:name=".Boot"
@@ -60,7 +48,7 @@
             </intent-filter>
         </receiver>
 
-            <activity
+        <activity
             android:name=".StatsActivity"
             android:screenOrientation="portrait"
             android:theme="@android:style/Theme.Material.NoActionBar" />
@@ -75,7 +63,6 @@
             android:screenOrientation="portrait"
             android:theme="@android:style/Theme.Material.NoActionBar" />
 
-        <!-- v5: AccessibilityService-based touch interception engine -->
         <service
             android:name=".A"
             android:exported="true"
@@ -88,7 +75,7 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
         </service>
+
     </application>
 
 </manifest>
-

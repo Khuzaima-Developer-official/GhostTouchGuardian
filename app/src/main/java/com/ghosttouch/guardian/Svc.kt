@@ -648,7 +648,7 @@ class Svc : Service() {
     private fun startFg() = try {
         val n = buildN()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-            startForeground(K.N_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            startForeground(K.N_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         else startForeground(K.N_ID, n)
     } catch(e: Exception) {
         L.e(Tags.SERVICE, "Failed to start foreground service", e)
@@ -680,4 +680,5 @@ class Svc : Service() {
             .build()
     }
 }
+
 

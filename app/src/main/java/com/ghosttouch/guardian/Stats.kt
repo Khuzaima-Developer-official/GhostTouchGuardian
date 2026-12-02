@@ -40,7 +40,7 @@ object Stats {
 
     fun recordBlock(reason: String) {
         totalBlocks.incrementAndGet()
-        reasonCounts.merge(reason, 1, Int::plus)
+        reasonCounts[reason] = (reasonCounts[reason] ?: 0) + 1
         saveBatched()
     }
 
@@ -173,3 +173,4 @@ object Stats {
         }
     }
 }
+

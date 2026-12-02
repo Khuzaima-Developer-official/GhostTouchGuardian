@@ -27,7 +27,7 @@ object MarginTolerance {
     private val marginHits = ConcurrentHashMap<String, Int>()
 
     fun recordMarginHit(factor: String) {
-        marginHits.merge(factor, 1, Int::plus)
+        marginHits[factor] = (marginHits[factor] ?: 0) + 1
     }
 
     fun marginHitCount(factor: String): Int = marginHits[factor] ?: 0
@@ -36,3 +36,4 @@ object MarginTolerance {
 
     fun reset() = marginHits.clear()
 }
+

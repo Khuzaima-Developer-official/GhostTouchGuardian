@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId = "com.ghosttouch.guardian"
-        minSdk        = 23
+        minSdk        = 24
         targetSdk     = 35
         versionCode   = 28
         versionName   = "5.0.0"
@@ -104,6 +104,7 @@ dependencies {
     // Real org.json implementation for unit tests (Android stub throws "not mocked")
     testImplementation("org.json:json:20231013")
 }
+
 
 
 
