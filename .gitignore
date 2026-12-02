@@ -1,5 +1,6 @@
-# APK files - never commit to repo, only upload to GitHub Releases
-*.apk
+# APK: only current version tracked, old versions ignored locally
+GhostTouchGuardian-v*.apk
+!GhostTouchGuardian-v5.0.0.apk
 *.iml
 .gradle
 /local.properties
@@ -42,7 +43,4 @@ Thumbs.db
 # Keystore backups (any extension)
 *.jks.backup
 *.keystore.backup
-# APKs — only the fixed-name latest release is tracked
-# Versioned APKs stay local only (never commit old versions)
-GhostTouchGuardian-v*.apk
-# Build intermediate APKs
+
