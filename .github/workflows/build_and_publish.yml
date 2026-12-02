@@ -24,12 +24,13 @@ jobs:
       - name: Decode Signing Keystore
         run: echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > release.jks
 
-      - name: Get version name from build.gradle.kts
+      - name: Get version name
         id: ver
         run: |
           V=$(grep 'versionName' app/build.gradle.kts | head -1 | grep -o '"[^"]*"' | tr -d '"')
           echo "tag=v$V" >> $GITHUB_OUTPUT
           echo "name=$V" >> $GITHUB_OUTPUT
+          echo "apk=GhostTouchGuardian-v$V.apk" >> $GITHUB_OUTPUT
 
       - name: Build Signed Release APK
         env:
@@ -39,9 +40,10 @@ jobs:
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: ./gradlew assembleRelease
 
-      - run: cp app/build/outputs/apk/release/app-universal-release.apk GhostTouchGuardian.apk
+      - name: Rename APK to versioned filename
+        run: cp app/build/outputs/apk/release/app-universal-release.apk "${{ steps.ver.outputs.apk }}"
 
-      - name: Create or update versioned release
+      - name: Create versioned release (replace if exists)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
@@ -50,13 +52,13 @@ jobs:
             **Version**: ${{ steps.ver.outputs.name }}
 
             ### Download
-            Click **GhostTouchGuardian.apk** below.
+            Click **${{ steps.ver.outputs.apk }}** below.
 
             ### Install
             1. Uninstall any old version first
             2. Install this APK
             3. If Play Protect warns: tap **More details → Install anyway**
-          files: GhostTouchGuardian.apk
+          files: ${{ steps.ver.outputs.apk }}
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
